@@ -1,3 +1,6 @@
+# Cooldown delays version updates until a release has been public for a few
+# days, so freshly published (potentially compromised) releases aren't pulled
+# in immediately. It does not affect security updates.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -6,6 +9,9 @@ updates:
       - "/server"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     groups:
       minor-and-patch:
         applies-to: version-updates
@@ -28,6 +34,9 @@ updates:
     directory: "/"
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
     groups:
       actions:
         applies-to: version-updates
